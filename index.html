@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <div class="login-container">
+        <h2>Login</h2>
+
+        <div class="input-box">
+            <input type="text" id="username" required>
+            <label>Username</label>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" required>
+            <label>Password</label>
+        </div>
+            
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- 👇 NOW THIS WILL COME BELOW THE BOX -->
+    <div class="info">
+        <h4>Already User name and Password is Made</h4>
+        <h5>Username: YOURNAME@1234</h5>
+        <h5>Password: yourname</h5>
+    </div>
+
+</div>
+
+<script>
+function login() {
+    const correctUser = "YOURNAME@1234";
+    const correctPass = "yourname";
+
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    if (user === correctUser && pass === correctPass) {
+        window.location.href = "dashboard.html";
+    } else {
+        alert("❌ Wrong Username or Password");
+    }
+}
+</script>
+
+</body>
+
+
+</body>
+</html>

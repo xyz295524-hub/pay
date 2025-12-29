@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment</title>
+    <link rel="stylesheet" href="pay.css">
+</head>
+<body>
+
+<div class="pay-container">
+    <h2>Complete Your Payment</h2>
+
+    <p class="plan-info">
+        Plan: <b id="planName"></b><br>
+        Amount: <b id="planPrice"></b>
+    </p>
+
+    <!-- QR PLACEHOLDER -->
+    <div class="qr-box">
+        <img id="qrImage" src="" alt="QR Code">
+    </div>
+
+    <p class="note">
+        Scan the QR code to complete payment
+    </p>
+</div>
+
+<script>
+let code = sessionStorage.getItem("planCode");
+let name = sessionStorage.getItem("planName");
+let price = sessionStorage.getItem("planPrice");
+
+document.getElementById("planName").innerText = name || "-";
+document.getElementById("planPrice").innerText = price || "-";
+
+let qr = document.getElementById("qrImage");
+
+/*
+⬇️ TUM YAHAN APNA QR IMAGE PATH DAL DENA ⬇️
+Example:
+qrA.png , qrB.png , qrC.png
+*/
+
+if(code === "A"){
+    qr.src = "27.jpeg";   // WEEK QR
+}
+else if(code === "B"){
+    qr.src = "359.jpeg";   // MONTH QR
+}
+else if(code === "C"){
+    qr.src = "3955.jpeg";   // YEAR QR
+}
+else if(code === "D"){
+    qr.src = "jpay.jpeg";   // YEAR QR
+}
+else{
+    qr.alt = "QR not available";
+}
+</script>
+
+</body>
+</html>

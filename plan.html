@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Plan</title>
+    <link rel="stylesheet" href="plan.css">
+</head>
+<body>
+
+<div class="plan-container">
+    <h2>Choose Your Plan</h2>
+
+    <div class="plans">
+        <div class="plan" onclick="selectPlan('A','1 Week','$0.3')">
+            <h3>1 Week</h3>
+            <p>$0.3</p>
+        </div>
+
+        <div class="plan" onclick="selectPlan('B','1 Month','$4')">
+            <h3>1 Month</h3>
+            <p>$4</p>
+        </div>
+
+        <div class="plan" onclick="selectPlan('C','1 Year','$44')">
+            <h3>1 Year</h3>
+            <p>$44</p>
+        </div>
+        <div class="plan" onclick="selectPlan('D','Custom','$')">
+            <h3>Custom</h3>
+            <p>$0.00</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function selectPlan(code, name, price){
+    sessionStorage.setItem("planCode", code);
+    sessionStorage.setItem("planName", name);
+    sessionStorage.setItem("planPrice", price);
+    window.location.href = "pay.html";
+}
+</script>
+
+</body>
+</html>
